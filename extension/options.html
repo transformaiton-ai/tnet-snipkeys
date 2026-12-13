@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TNet SnipKeys Fill — Pairing</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #FFF6EA;
+    color: #1E1B3A;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 36px 20px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 36px; height: 36px; }
+  .tagline { margin: 0 0 24px; color: #5a5678; }
+  .card {
+    background: #fffdf8;
+    border: 1px solid #ead9bd;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 6px 0; }
+  label.field { display: block; font-weight: 700; margin: 16px 0 6px; }
+  label.field:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: #5a5678; font-size: 13px; }
+  .token-row { display: flex; gap: 8px; }
+  input[type="password"], input[type="text"], input[type="number"] {
+    width: 100%;
+    border: 1.5px solid #d8c9a8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    background: #fff;
+    color: #1E1B3A;
+  }
+  input:focus { outline: 2px solid #2F6BF0; outline-offset: 1px; border-color: #2F6BF0; }
+  #port { max-width: 160px; }
+  button {
+    border: 0; border-radius: 10px; cursor: pointer;
+    font: inherit; font-weight: 700; padding: 10px 18px;
+  }
+  #save { background: #FF5A36; color: #fff; }
+  #save:hover { background: #f04a28; }
+  #test { background: #2F6BF0; color: #fff; }
+  #test:hover { background: #2458cc; }
+  #toggle-token {
+    background: #efe3cb; color: #1E1B3A; font-weight: 600;
+    padding: 10px 14px; flex: none;
+  }
+  .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  #message { margin: 14px 0 0; min-height: 1.4em; font-weight: 600; }
+  #message.ok { color: #1f7a44; }
+  #message.bad { color: #b02a12; }
+  .privacy { color: #5a5678; font-size: 13.5px; }
+  code {
+    background: #efe3cb; border-radius: 5px; padding: 1px 5px;
+    font-family: ui-monospace, Consolas, monospace; font-size: .92em;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="icons/icon48.png" alt="">TNet SnipKeys Fill</h1>
+  <p class="tagline">Pair this extension with the SnipKeys app on this computer, once. After that, “Fill this page” in the app — or the Fill button in the extension popup — fills web forms from your profile.</p>
+
+  <section class="card">
+    <h2>How to pair</h2>
+    <ol>
+      <li>Open the <strong>TNet SnipKeys</strong> desktop app on this computer.</li>
+      <li>Open your <strong>Profile</strong> (the browser-fill / Profiles section) and find the <strong>pairing token</strong>.</li>
+      <li>Copy the token and paste it into the box below.</li>
+      <li>Leave the port as <code>47821</code> unless you changed it in the app.</li>
+      <li>Click <strong>Save</strong>, then <strong>Test connection</strong>. You should see “Connected”.</li>
+      <li>Click <strong>Grant page access</strong> and Allow — this lets the desktop app's
+          “Fill this page” button work. (The extension's own popup button works without it.)</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <label class="field" for="token">Pairing token</label>
+    <div class="token-row">
+      <input id="token" type="password" autocomplete="off" spellcheck="false"
+             placeholder="Paste the token from the SnipKeys app">
+      <button id="toggle-token" type="button">Show</button>
+    </div>
+
+    <label class="field" for="port">Port <span class="hint">(default 47821 — only change if the app uses a different one)</span></label>
+    <input id="port" type="number" min="1" max="65535" step="1" value="47821">
+
+    <div class="actions">
+      <button id="save" type="button">Save</button>
+      <button id="test" type="button">Test connection</button>
+      <button id="grant" type="button">Grant page access (for desktop Fill button)</button>
+    </div>
+    <p id="message" aria-live="polite"></p>
+  </section>
+
+  <p class="privacy">
+    <strong>Privacy:</strong> this extension only ever talks to
+    <code>http://127.0.0.1</code> — your own computer — and only with your
+    pairing token. Your profile is never sent to any website or server;
+    it goes from the SnipKeys app straight into the form fields on the
+    page you asked to fill.
+  </p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
