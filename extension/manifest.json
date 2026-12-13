@@ -1,0 +1,37 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "TNet SnipKeys Fill"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "description": "Fill web forms with your TNet SnipKeys profile. Talks only to the SnipKeys app on this computer (127.0.0.1) \u2014 your profile never leaves your machine.",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "TNet SnipKeys Fill",
+  "options_page": "options.html",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "version": "2.0.0",
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}
