@@ -1,0 +1,9 @@
+# Private data lives in %APPDATA%\TNetSnipKeys — never commit it.
+snippets.json
+profiles.json
+*-backup.json
+*.broken
+.venv/
+venv/
+__pycache__/
+*.pyc
