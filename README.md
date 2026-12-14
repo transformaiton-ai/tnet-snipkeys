@@ -19,15 +19,17 @@ the same email replies. SnipKeys is a small always-on Windows widget with
   is …”, “add shortcut ;;thanks = Thank you!”, “what's missing in my
   profile”. Works offline, no API key.
 
-![TNet SnipKeys main window](assets/preview-main.png)
+## See it in action
 
-| Ask ALO | Your profile | Fill this page |
+| Fill this page | Shortcuts anywhere | A whole email from `aaa` |
 |---|---|---|
-| ![ALO chat](assets/preview-alo.png) | ![Profile editor](assets/preview-profile.png) | ![Fill result](assets/preview-fill.png) |
+| ![One click fills a job application](assets/gifs/01-fill-this-page.gif) | ![Type 11 for your phone, 22 for your address](assets/gifs/02-shortcuts-everywhere.gif) | ![One shortcut pastes a formatted email](assets/gifs/03-whole-email.gif) |
+| **Hotkeys** | **Profiles** | **Ask ALO** |
+| ![Ctrl+F1 pastes your signature](assets/gifs/04-hotkeys.gif) | ![Save who you are once, keep a few profiles](assets/gifs/05-profiles.gif) | ![Tell ALO and it saves, adds and checks](assets/gifs/06-ask-alo.gif) |
 
-*Preview images composed from the real brand art; the live window is the
-same layout in tkinter. A screen-recorded GIF will replace these after a
-Windows run.*
+*Clips from the SnipKeys demo video. The shortcut codes, names and numbers in them are examples.*
+
+![TNet SnipKeys main window](assets/preview-main.png)
 
 A free tool from [transformaiton.net](https://www.transformaiton.net) —
 more tools at [transformaiton.net/tools](https://www.transformaiton.net/tools).
